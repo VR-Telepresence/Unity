@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.XR;
 
 /// <summary>
 /// Receives segmentation results from the Python SegmentationServer (JSON text over WebSocket)
@@ -38,6 +39,7 @@ public class SegmentationReceiver : MonoBehaviour
     public DrawMode mode = DrawMode.Outline;
     [Tooltip("Key that switches between Outline > BoundingBox > OutlineAndFill.")]
     public KeyCode toggleKey = KeyCode.B;
+    public KeyCode toggleButton = KeyCode.JoystickButton0;
 
     [Header("Surface the picture is shown on")]
     [Tooltip("Transform of the object that shows the stream. Empty = this object.")]
@@ -66,6 +68,8 @@ public class SegmentationReceiver : MonoBehaviour
     public string onlyLabel = "";
     [Tooltip("Hide the lines when no message arrived for this many seconds.")]
     public float hideAfterSeconds = 0.5f;
+
+    bool prevPressed;
 
     public bool IsConnected { get; private set; }
 
@@ -160,8 +164,16 @@ public class SegmentationReceiver : MonoBehaviour
 
     void Update()
     {
+        var dev = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        bool pressed = dev.isValid &&
+                       dev.TryGetFeatureValue(CommonUsages.primaryButton, out bool v) && v;
+
+        if (pressed && !prevPressed) ToggleMode();
+        prevPressed = pressed;
+
         #if ENABLE_LEGACY_INPUT_MANAGER
-        if (toggleKey != KeyCode.None && Input.GetKeyDown(toggleKey)) ToggleMode();
+        if ((toggleKey != KeyCode.None && Input.GetKeyDown(toggleKey)) || (toggleButton != KeyCode.None && Input.GetKeyDown(toggleButton)))
+            ToggleMode();
         #endif
 
         Message msg;

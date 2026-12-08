@@ -947,6 +947,7 @@ MonoBehaviour:
   reconnectDelay: 2
   mode: -1
   toggleKey: 98
+  toggleButton: 330
   surface: {fileID: 0}
   surfaceType: 0
   surfaceOffset: 0.002
@@ -1138,8 +1139,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4564560052dfbc439776ed0611dff9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackendLauncher
-  pythonFolder: Directory with main.py
-  pythonExe: python
+  pythonFolder: C:\Users\yakii\VideoModification
+  pythonExe: C:\Users\yakii\VideoModification\venv\Scripts\python.exe
   arguments: main.py --checkpoint ./checkpoint/checkpoint_blender_pvsnet_lite_256x256.pth
     --detector yolo
   timeoutSeconds: 90
